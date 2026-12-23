@@ -9,9 +9,9 @@ window.initScreen2 = function() {
   document.getElementById('screen2Subtitle').textContent = window.TEXTS.screen2.subtitle;
 
   const total = choiceButtons.length;
-  const radius = 130; // радиус круга
+  const radius = 120; // радиус круга
 
-  // Расставляем кнопки по кругу
+  // Расставляем по кругу
   choiceButtons.forEach((btn, i) => {
     const angle = (i / total) * Math.PI * 2 - Math.PI / 2; // старт сверху
     const x = Math.cos(angle) * radius;
@@ -21,29 +21,30 @@ window.initScreen2 = function() {
     btn.style.transform = `translate(${x}px, ${y}px)`;
   });
 
-  let selectedElement = null;
   let selectedBtn = null;
+  let selectedElement = null;
 
   choiceButtons.forEach(btn => {
     btn.addEventListener('click', () => {
-      // если уже выбран этот же — ничего не делаем
       if (selectedBtn === btn) return;
 
-      // Вернуть предыдущий на его место
+      // Вернуть старый на место
       if (selectedBtn) {
         selectedBtn.classList.remove('selected');
         selectedBtn.style.transform = `translate(${selectedBtn.dataset.x}px, ${selectedBtn.dataset.y}px)`;
       }
 
-      // Новый — в центр
+      // Новый в центр
       btn.classList.add('selected');
-      btn.style.transform = `translate(0px, 0px) scale(1.35)`;
+      btn.style.transform = `translate(0px, 0px) scale(1.4)`;
 
       selectedBtn = btn;
       selectedElement = btn.dataset.element;
 
       reactionLine1.textContent = window.TEXTS.elementReactions[selectedElement];
-      reactionLine2.textContent = window.TEXTS.elementSecondLines[selectedElement];
+      reactionLine2.textContent = window.TEXTS.elementSecondLines
+        ? window.TEXTS.elementSecondLines[selectedElement]
+        : '';
 
       btnNext.classList.remove('hidden');
       btnNext.textContent = window.TEXTS.screen2.nextButton;
