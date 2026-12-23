@@ -1,1 +1,95 @@
+window.initScreen1 = function() {
+  const elementIcons = document.querySelectorAll('#elementsRow .element-icon');
+  const logLine = document.getElementById('logLine');
+  const progressFill = document.getElementById('progressFill');
+  const loadingHint = document.getElementById('loadingHint');
+  const screenLoading = document.getElementById('screen-loading');
 
+  let currentLineIndex = 0;
+  let progress = 0;
+  let lineTimer = null;
+  let progressInterval = null;
+  let lineLocked = false;
+
+  const lines = window.TEXTS.loadingLines;
+
+  function startElementsAnimation() {
+    elementIcons.forEach((icon, index) => {
+      setTimeout(() => icon.classList.add('lit'), index * 400);
+    });
+  }
+
+  function updateProgress(target) {
+    progress = target;
+    progressFill.style.width = `${progress}%`;
+  }
+
+  function showLine(index) {
+    if (index >= lines.length) {
+      finishLoading();
+      return;
+    }
+
+    logLine.textContent = lines[index];
+    logLine.classList.remove('glitch');
+
+    if (index >= 3) {
+      lineLocked = true;
+      loadingHint.style.display = 'none';
+    }
+
+    if (index === 7) {
+      logLine.classList.add('glitch');
+      progressFill.style.transition = 'none';
+    }
+
+    let delay = 2000;
+    if (index === 3) delay = 3000;
+    if (index === 4) delay = 3000;
+    if (index === 5) delay = 4000;
+    if (index === 6) delay = 3000;
+    if (index === 7) delay = 4000;
+
+    currentLineIndex = index;
+
+    lineTimer = setTimeout(() => {
+      if (index === 7) {
+        logLine.textContent = window.TEXTS.shadersOff;
+        logLine.classList.remove('glitch');
+        progressFill.style.transition = 'none';
+        progressFill.style.width = `${progress}%`;
+        void progressFill.offsetWidth;
+        progressFill.style.transition = 'width 0.6s ease';
+        progressFill.style.width = '100%';
+        setTimeout(finishLoading, 1500);
+      } else {
+        showLine(index + 1);
+      }
+    }, delay);
+  }
+
+  function finishLoading() {
+    clearInterval(progressInterval);
+    clearTimeout(lineTimer);
+    window.showScreen(2);
+  }
+
+  function onClick() {
+    if (lineLocked) return;
+    clearTimeout(lineTimer);
+    showLine(currentLineIndex + 1);
+  }
+
+  document.addEventListener('click', onClick);
+
+  startElementsAnimation();
+  showLine(0);
+
+  progressInterval = setInterval(() => {
+    if (progress < 90) {
+      const step = progress < 50 ? 1 : 0.5;
+      progress += step;
+      updateProgress(progress);
+    }
+  }, 400);
+};
