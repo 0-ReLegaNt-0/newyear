@@ -75,7 +75,7 @@ function showLine(index) {
   void progressFill.offsetWidth; // форсируем reflow
 
   // Теперь включаем transition и добегаем до 100
-  progressFill.style.transition = 'width 0.6s ease';
+  progressFill.style.transition = 'width 1.6s ease';
   progressFill.style.width = '100%';
 
   setTimeout(finishLoading, 1500);
