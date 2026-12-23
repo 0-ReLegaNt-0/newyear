@@ -10,6 +10,7 @@ const screens = {
   7: { html: 'screens/screen7.html', init: 'initScreen7' },
   8: { html: 'screens/screen8.html', init: 'initScreen8' },
   9: { html: 'screens/screen9.html', init: 'initScreen9' },
+  10: { html: 'screens/screen10.html', init: 'initScreen10' },
 };
 
 let currentScreen = null;
