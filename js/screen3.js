@@ -43,12 +43,12 @@ window.initScreen3 = function() {
     if (statBusy) return;
     statBusy = true;
 
-    if (statIndex >= stats.length - 1) {
-      window.showScreen(4); // если 4-й ещё нет — поставь заглушку ниже
-      // alert('Экран 4 (заглушка)');
-      statBusy = false;
-      return;
-    }
+   if (statIndex >= stats.length - 1) {
+  window.showScreen(4);
+  // alert('Экран 4 (заглушка)');
+  statBusy = false;
+  return;
+}
 
     statIndex++;
     updateStatUI();
