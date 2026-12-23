@@ -30,7 +30,6 @@ body {
   display: flex;
 }
 
-/* --- Экран загрузки --- */
 .loading-container {
   display: flex;
   flex-direction: column;
@@ -48,12 +47,23 @@ body {
 }
 
 .element-icon {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   opacity: 0.2;
   transition: opacity 0.5s ease, transform 0.5s ease, box-shadow 0.5s ease;
   position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.element-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
 }
 
 .element-icon.lit {
@@ -61,26 +71,18 @@ body {
   transform: scale(1.15);
 }
 
-/* Цвета элементов */
-.element-icon.pyro { background: #ff4c4c; }
-.element-icon.hydro { background: #4ca6ff; }
-.element-icon.anemo { background: #4cd9a6; }
-.element-icon.electro { background: #b44cff; }
-.element-icon.dendro { background: #a6e34c; }
-.element-icon.cryo { background: #9cd9ff; }
-.element-icon.geo { background: #ffc94c; }
-
-.element-icon.lit.pyro { box-shadow: 0 0 20px #ff4c4c; }
-.element-icon.lit.hydro { box-shadow: 0 0 20px #4ca6ff; }
-.element-icon.lit.anemo { box-shadow: 0 0 20px #4cd9a6; }
-.element-icon.lit.electro { box-shadow: 0 0 20px #b44cff; }
-.element-icon.lit.dendro { box-shadow: 0 0 20px #a6e34c; }
-.element-icon.lit.cryo { box-shadow: 0 0 20px #9cd9ff; }
-.element-icon.lit.geo { box-shadow: 0 0 20px #ffc94c; }
+/* Fallback круги, если артов нет */
+.fallback-pyro { background: #ff4c4c !important; box-shadow: 0 0 16px #ff4c4c; }
+.fallback-hydro { background: #4ca6ff !important; box-shadow: 0 0 16px #4ca6ff; }
+.fallback-anemo { background: #4cd9a6 !important; box-shadow: 0 0 16px #4cd9a6; }
+.fallback-electro { background: #b44cff !important; box-shadow: 0 0 16px #b44cff; }
+.fallback-dendro { background: #a6e34c !important; box-shadow: 0 0 16px #a6e34c; }
+.fallback-cryo { background: #9cd9ff !important; box-shadow: 0 0 16px #9cd9ff; }
+.fallback-geo { background: #ffc94c !important; box-shadow: 0 0 16px #ffc94c; }
 
 .spinner {
-  width: 80px;
-  height: 80px;
+  width: 72px;
+  height: 72px;
   border-radius: 50%;
   border: 4px solid rgba(255, 255, 255, 0.1);
   border-top-color: #ffc94c;
