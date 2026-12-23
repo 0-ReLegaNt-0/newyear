@@ -7,49 +7,11 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Экран 1: Загрузка -->
-  <div id="screen-loading" class="screen active">
-    <div class="loading-container">
+  <div id="app"></div>
 
-      <!-- Лог -->
-      <div class="loading-log" id="loadingLog">
-        <p class="log-line" id="logLine">Проверяем примогемы…</p>
-      </div>
-
-      <!-- Прогресс -->
-      <div class="progress-bar">
-        <div class="progress-fill" id="progressFill"></div>
-      </div>
-
-      <!-- Элементы (под линией загрузки) -->
-      <div class="elements-row" id="elementsRow">
-        <div class="element-icon" data-element="pyro">
-          <img src="assets/elements/pyro.png" alt="Пиро" onerror="this.style.display='none'; this.parentElement.classList.add('fallback-pyro');">
-        </div>
-        <div class="element-icon" data-element="hydro">
-          <img src="assets/elements/hydro.png" alt="Гидро" onerror="this.style.display='none'; this.parentElement.classList.add('fallback-hydro');">
-        </div>
-        <div class="element-icon" data-element="anemo">
-          <img src="assets/elements/anemo.png" alt="Анемо" onerror="this.style.display='none'; this.parentElement.classList.add('fallback-anemo');">
-        </div>
-        <div class="element-icon" data-element="electro">
-          <img src="assets/elements/electro.png" alt="Электро" onerror="this.style.display='none'; this.parentElement.classList.add('fallback-electro');">
-        </div>
-        <div class="element-icon" data-element="dendro">
-          <img src="assets/elements/dendro.png" alt="Дендро" onerror="this.style.display='none'; this.parentElement.classList.add('fallback-dendro');">
-        </div>
-        <div class="element-icon" data-element="cryo">
-          <img src="assets/elements/cryo.png" alt="Крио" onerror="this.style.display='none'; this.parentElement.classList.add('fallback-cryo');">
-        </div>
-        <div class="element-icon" data-element="geo">
-          <img src="assets/elements/geo.png" alt="Гео" onerror="this.style.display='none'; this.parentElement.classList.add('fallback-geo');">
-        </div>
-      </div>
-
-      <div class="loading-hint" id="loadingHint">Нажми, чтобы ускорить</div>
-    </div>
-  </div>
-
+  <script src="js/texts.js"></script>
+  <script src="js/screen1.js"></script>
+  <script src="js/screen2.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
