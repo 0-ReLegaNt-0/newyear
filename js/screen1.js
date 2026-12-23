@@ -9,7 +9,7 @@ window.initScreen1 = function() {
   let lineTimer = null;
   let progressInterval = null;
   let lineLocked = false;
-  let finished = false; // защита от повторного запуска
+  let finished = false;
 
   const lines = window.TEXTS.loadingLines;
 
@@ -39,14 +39,12 @@ window.initScreen1 = function() {
       loadingHint.style.display = 'none';
     }
 
-    // Заморозка на 3-й строке
     if (index === 3) {
       clearInterval(progressInterval);
       progressInterval = null;
       progressFill.style.transition = 'none';
     }
 
-    // Глитч на 7-й
     if (index === 7) {
       logLine.classList.add('glitch');
     }
@@ -65,7 +63,6 @@ window.initScreen1 = function() {
         logLine.textContent = window.TEXTS.shadersOff;
         logLine.classList.remove('glitch');
 
-        // Резкий добег до 100
         progressFill.style.transition = 'none';
         progressFill.style.width = `${progress}%`;
         void progressFill.offsetWidth;
