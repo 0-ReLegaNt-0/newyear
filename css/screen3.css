@@ -1,25 +1,90 @@
-.character-container {
+.screen-3 {
+  background-color: #ffe8d6;
+  background-image: url('../assets/backgrounds/screen3.jpg'), linear-gradient(160deg, #ffd9e6 0%, #ffe8d6 45%, #fff5e6 100%);
+  background-size: cover, cover;
+  background-position: center, center;
+  background-repeat: no-repeat, no-repeat;
+}
+
+.character-scene {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 900px;
+  height: 100%;
+  padding: 20px 30px;
+  gap: 20px;
+}
+
+/* --- Левая колонка: статистика --- */
+.stats-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  max-width: 420px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.stats-title {
+  font-size: 26px;
+  color: #4a2a2a;
+  margin-bottom: 4px;
+}
+
+.stats-list {
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+}
+
+.stat-line {
+  font-size: 20px;
+  color: #4a2a2a;
+  line-height: 1.4;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.stat-line.show {
+  opacity: 1;
+}
+
+.stats-progress {
+  font-size: 13px;
+  color: #9a7a7a;
+  font-style: italic;
+}
+
+/* --- Правая колонка: персонаж --- */
+.character-side {
+  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
-  max-width: 600px;
-  width: 100%;
-  padding: 20px;
+  justify-content: flex-end;
+  gap: 12px;
+  position: relative;
+  height: 100%;
+  max-height: 520px;
 }
 
 .speech-bubble {
-  background: rgba(255, 255, 255, 0.85);
-  border-radius: 20px;
-  padding: 14px 20px;
+  background: rgba(255, 255, 255, 0.88);
+  border-radius: 18px;
+  padding: 12px 18px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
   position: relative;
-  max-width: 420px;
+  max-width: 340px;
   text-align: center;
-  min-height: 60px;
+  min-height: 54px;
   display: flex;
   align-items: center;
   justify-content: center;
+  z-index: 2;
 }
 
 .speech-bubble::after {
@@ -30,14 +95,14 @@
   transform: translateX(-50%);
   border-width: 10px 10px 0;
   border-style: solid;
-  border-color: rgba(255, 255, 255, 0.85) transparent transparent;
+  border-color: rgba(255, 255, 255, 0.88) transparent transparent;
 }
 
 #characterLine {
-  font-size: 16px;
+  font-size: 15px;
   color: #4a2a2a;
-  line-height: 1.4;
-  transition: opacity 0.3s ease;
+  line-height: 1.35;
+  transition: opacity 0.25s ease;
 }
 
 #characterLine.fade {
@@ -45,24 +110,24 @@
 }
 
 .character-wrap {
-  position: relative;
+  cursor: pointer;
   display: flex;
   justify-content: center;
   align-items: flex-end;
-  min-height: 320px;
+  flex: 1;
   width: 100%;
-  cursor: pointer;
+  min-height: 260px;
 }
 
 .character-img {
-  max-height: 340px;
-  max-width: 280px;
+  max-height: 380px;
+  max-width: 300px;
   width: auto;
   height: auto;
   object-fit: contain;
   filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.15));
   animation: breathe 3s ease-in-out infinite;
-  transition: transform 0.2s ease;
+  transition: transform 0.15s ease;
 }
 
 .character-img:active {
@@ -77,6 +142,30 @@
 .character-fallback {
   width: 200px;
   height: 280px;
-  background: rgba(0,0,0,0.1);
+  background: rgba(0, 0, 0, 0.1);
   border-radius: 16px;
+}
+
+/* Адаптив под телефон */
+@media (max-width: 700px) {
+  .character-scene {
+    flex-direction: column-reverse;
+    justify-content: center;
+    padding: 12px;
+    gap: 8px;
+  }
+  .character-side {
+    max-height: 300px;
+  }
+  .character-img {
+    max-height: 220px;
+  }
+  .stats-panel {
+    max-width: 100%;
+    align-items: center;
+    text-align: center;
+  }
+  .stat-line {
+    font-size: 17px;
+  }
 }
