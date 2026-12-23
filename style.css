@@ -6,7 +6,6 @@
 
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  /* Розово-персиковый градиент на весь экран */
   background: linear-gradient(160deg, #ffd9e6 0%, #ffe8d6 45%, #fff5e6 100%);
   color: #3a2a2a;
   overflow: hidden;
@@ -14,6 +13,12 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
+}
+
+#app {
+  width: 100%;
+  height: 100vh;
+  position: relative;
 }
 
 .screen {
@@ -24,116 +29,32 @@ body {
   align-items: center;
   flex-direction: column;
   padding: 20px;
+  background: transparent;
 }
 
 .screen.active {
   display: flex;
 }
 
-.loading-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 20px;
-  max-width: 500px;
-  width: 100%;
-}
-
-/* Элементы теперь идут после прогресса */
-.elements-row {
-  display: flex;
-  gap: 12px;
-  justify-content: center;
-  flex-wrap: wrap;
-  margin-top: 10px;
-}
-
-.element-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  opacity: 0.25;
-  transition: opacity 0.5s ease, transform 0.5s ease, box-shadow 0.5s ease;
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: rgba(255, 255, 255, 0.4);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-}
-
-.element-icon img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  border-radius: 50%;
-}
-
-.element-icon.lit {
-  opacity: 1;
-  transform: scale(1.15);
-}
-
-/* Fallback круги, если артов нет */
-.fallback-pyro { background: #ff4c4c !important; box-shadow: 0 0 16px #ff4c4c; }
-.fallback-hydro { background: #4ca6ff !important; box-shadow: 0 0 16px #4ca6ff; }
-.fallback-anemo { background: #4cd9a6 !important; box-shadow: 0 0 16px #4cd9a6; }
-.fallback-electro { background: #b44cff !important; box-shadow: 0 0 16px #b44cff; }
-.fallback-dendro { background: #a6e34c !important; box-shadow: 0 0 16px #a6e34c; }
-.fallback-cryo { background: #9cd9ff !important; box-shadow: 0 0 16px #9cd9ff; }
-.fallback-geo { background: #ffc94c !important; box-shadow: 0 0 16px #ffc94c; }
-
-.loading-log {
-  text-align: center;
-  min-height: 60px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.log-line {
-  font-size: 18px;
-  color: #6a4a4a;
-  transition: opacity 0.3s ease;
-}
-
-.log-line.glitch {
-  animation: glitch 0.3s infinite;
-  color: #ff4c4c;
-}
-
-@keyframes glitch {
-  0% { transform: translate(0); }
-  20% { transform: translate(-2px, 2px); }
-  40% { transform: translate(2px, -1px); }
-  60% { transform: translate(-1px, -2px); }
-  80% { transform: translate(1px, 2px); }
-  100% { transform: translate(0); }
-}
-
-.progress-bar {
-  width: 100%;
-  height: 6px;
-  background: rgba(0, 0, 0, 0.1);
-  border-radius: 3px;
-  overflow: hidden;
-}
-
-.progress-fill {
-  height: 100%;
-  width: 0%;
+/* Общая кнопка "Дальше" */
+.btn-next {
+  padding: 12px 32px;
+  border-radius: 24px;
+  border: none;
   background: linear-gradient(90deg, #ff8a5c, #ff5c8a);
-  transition: width 0.3s ease;
-}
-
-.loading-hint {
-  font-size: 14px;
-  color: #9a7a7a;
-  animation: pulse 1.5s ease-in-out infinite;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
   cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  font-family: inherit;
 }
 
-@keyframes pulse {
-  0%, 100% { opacity: 0.5; }
-  50% { opacity: 1; }
+.btn-next:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 16px rgba(255, 92, 138, 0.4);
+}
+
+.btn-next.hidden {
+  display: none;
 }
