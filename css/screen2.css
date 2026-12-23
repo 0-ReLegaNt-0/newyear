@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
   max-width: 600px;
   width: 100%;
 }
@@ -19,52 +19,70 @@
   text-align: center;
 }
 
+/* Контейнер круга */
 .elements-grid {
   position: relative;
   width: 340px;
   height: 340px;
-  margin: 10px auto;
+  margin: 0 auto;
+  flex-shrink: 0;
 }
 
+/* Кнопка элемента */
 .element-choice {
-  width: 80px;
-  height: 100px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 72px;
+  height: 92px;
+  margin: -46px 0 0 -36px;
   border-radius: 12px;
   border: 2px solid rgba(0, 0, 0, 0.08);
-  background: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.7);
   cursor: pointer;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.3s ease,
+              border-color 0.3s ease,
+              background 0.3s ease;
   font-family: inherit;
+  padding: 0;
   overflow: hidden;
+  z-index: 1;
 }
 
-.element-choice:hover {
-  transform: scale(1.05);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
-}
-
-.element-choice.selected {
-  border-color: #ff8a5c;
-  box-shadow: 0 0 16px rgba(255, 138, 92, 0.5);
-  transform: scale(1.08);
-  background: rgba(255, 255, 255, 0.85);
-}
-
+/* Картинка внутри кнопки — строго 40x40 */
 .element-choice img {
-  width: 44px !important;
-  height: 44px !important;
+  width: 40px !important;
+  height: 40px !important;
+  max-width: 40px !important;
+  max-height: 40px !important;
   object-fit: contain;
   display: block;
+  flex-shrink: 0;
 }
 
 .element-name {
   font-size: 12px;
   color: #5a3a3a;
+  line-height: 1;
+}
+
+.element-choice:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* Выбранный элемент — в центр, увеличенный */
+.element-choice.selected {
+  border-color: #ff8a5c;
+  box-shadow: 0 0 20px rgba(255, 138, 92, 0.6);
+  background: rgba(255, 255, 255, 0.98);
+  z-index: 10;
+  transform: translate(0px, 0px) scale(1.4) !important;
 }
 
 .element-reaction {
