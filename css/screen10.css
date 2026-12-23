@@ -113,4 +113,8 @@
 @media (max-width: 600px) {
   #finalText { font-size: 13px; }
   .final-speech-bubble { padding: 10px 12px; }
+  .final-character-img {
+    max-height: 45vh;
+    max-width: 85%;
+  }
 }
