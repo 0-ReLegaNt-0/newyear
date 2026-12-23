@@ -60,6 +60,6 @@ window.initScreen2 = function() {
     window.selectedElement = selectedElement;
     console.log('Выбран элемент:', selectedElement);
     // window.showScreen(3);
-    alert('Экран 3 (заглушка). Выбран: ' + selectedElement);
+    window.showScreen(3);
   });
 };
