@@ -38,9 +38,10 @@ window.initScreen1 = function() {
     }
 
     // --- ЗАМОРОЗКА НА 3-Й СТРОКЕ ---
-    if (index === 3) {
-      progressFill.style.transition = 'none';
-    }
+   if (index === 3) {
+  progressFill.style.transition = 'none';
+  clearInterval(progressInterval);
+}
 
     // --- ГЛИТЧ НА 7-Й СТРОКЕ ---
     if (index === 7) {
