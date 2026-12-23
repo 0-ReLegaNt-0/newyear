@@ -9,12 +9,12 @@
 .character-scene {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   width: 100%;
-  max-width: 900px;
+  max-width: 720px;
   height: 100%;
-  padding: 20px 30px;
-  gap: 20px;
+  padding: 16px 24px;
+  gap: 16px;
 }
 
 /* --- Левая колонка: статистика --- */
@@ -23,28 +23,28 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 16px;
-  max-width: 420px;
+  gap: 12px;
+  max-width: 360px;
   cursor: pointer;
   user-select: none;
 }
 
 .stats-title {
-  font-size: 26px;
+  font-size: 24px;
   color: #4a2a2a;
-  margin-bottom: 4px;
+  margin-bottom: 2px;
 }
 
 .stats-list {
-  min-height: 70px;
+  min-height: 64px;
   display: flex;
   align-items: center;
 }
 
 .stat-line {
-  font-size: 20px;
+  font-size: 18px;
   color: #4a2a2a;
-  line-height: 1.4;
+  line-height: 1.35;
   opacity: 0;
   transition: opacity 0.35s ease;
 }
@@ -54,7 +54,7 @@
 }
 
 .stats-progress {
-  font-size: 13px;
+  font-size: 12px;
   color: #9a7a7a;
   font-style: italic;
 }
@@ -65,22 +65,21 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-end;
-  gap: 12px;
+  justify-content: center;
+  gap: 8px;
   position: relative;
-  height: 100%;
-  max-height: 520px;
+  max-height: 480px;
 }
 
 .speech-bubble {
   background: rgba(255, 255, 255, 0.88);
-  border-radius: 18px;
-  padding: 12px 18px;
+  border-radius: 16px;
+  padding: 10px 16px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
   position: relative;
-  max-width: 340px;
+  max-width: 300px;
   text-align: center;
-  min-height: 54px;
+  min-height: 48px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -99,7 +98,7 @@
 }
 
 #characterLine {
-  font-size: 15px;
+  font-size: 14px;
   color: #4a2a2a;
   line-height: 1.35;
   transition: opacity 0.25s ease;
@@ -109,19 +108,32 @@
   opacity: 0;
 }
 
+/* Подсказка-стрелочка */
+.character-hint {
+  font-size: 12px;
+  color: #9a6a6a;
+  font-style: italic;
+  animation: hintBounce 1.4s ease-in-out infinite;
+  user-select: none;
+}
+
+@keyframes hintBounce {
+  0%, 100% { transform: translateY(0); opacity: 0.6; }
+  50% { transform: translateY(3px); opacity: 1; }
+}
+
 .character-wrap {
   cursor: pointer;
   display: flex;
   justify-content: center;
   align-items: flex-end;
-  flex: 1;
   width: 100%;
-  min-height: 260px;
+  min-height: 200px;
 }
 
 .character-img {
-  max-height: 380px;
-  max-width: 300px;
+  max-height: 320px;
+  max-width: 260px;
   width: auto;
   height: auto;
   object-fit: contain;
@@ -140,8 +152,8 @@
 }
 
 .character-fallback {
-  width: 200px;
-  height: 280px;
+  width: 180px;
+  height: 240px;
   background: rgba(0, 0, 0, 0.1);
   border-radius: 16px;
 }
@@ -151,14 +163,14 @@
   .character-scene {
     flex-direction: column-reverse;
     justify-content: center;
-    padding: 12px;
-    gap: 8px;
+    padding: 10px;
+    gap: 10px;
   }
   .character-side {
-    max-height: 300px;
+    max-height: 260px;
   }
   .character-img {
-    max-height: 220px;
+    max-height: 190px;
   }
   .stats-panel {
     max-width: 100%;
@@ -166,6 +178,6 @@
     text-align: center;
   }
   .stat-line {
-    font-size: 17px;
+    font-size: 16px;
   }
 }
