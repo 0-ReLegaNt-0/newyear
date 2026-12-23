@@ -1,1 +1,23 @@
+<div class="screen" id="screen-element">
+  <div class="element-container">
+    <h2 class="screen-title" id="screen2Title"></h2>
+    <p class="screen-subtitle" id="screen2Subtitle"></p>
 
+    <div class="elements-grid" id="elementsGrid">
+      <button class="element-choice" data-element="pyro"><img src="assets/elements/pyro.png" onerror="this.style.display='none'; this.parentElement.classList.add('fallback-pyro');"><span class="element-name">Пиро</span></button>
+      <button class="element-choice" data-element="hydro"><img src="assets/elements/hydro.png" onerror="this.style.display='none'; this.parentElement.classList.add('fallback-hydro');"><span class="element-name">Гидро</span></button>
+      <button class="element-choice" data-element="anemo"><img src="assets/elements/anemo.png" onerror="this.style.display='none'; this.parentElement.classList.add('fallback-anemo');"><span class="element-name">Анемо</span></button>
+      <button class="element-choice" data-element="electro"><img src="assets/elements/electro.png" onerror="this.style.display='none'; this.parentElement.classList.add('fallback-electro');"><span class="element-name">Электро</span></button>
+      <button class="element-choice" data-element="dendro"><img src="assets/elements/dendro.png" onerror="this.style.display='none'; this.parentElement.classList.add('fallback-dendro');"><span class="element-name">Дендро</span></button>
+      <button class="element-choice" data-element="cryo"><img src="assets/elements/cryo.png" onerror="this.style.display='none'; this.parentElement.classList.add('fallback-cryo');"><span class="element-name">Крио</span></button>
+      <button class="element-choice" data-element="geo"><img src="assets/elements/geo.png" onerror="this.style.display='none'; this.parentElement.classList.add('fallback-geo');"><span class="element-name">Гео</span></button>
+    </div>
+
+    <div class="element-reaction">
+      <p class="reaction-line" id="reactionLine1"></p>
+      <p class="reaction-line reaction-second" id="reactionLine2"></p>
+    </div>
+
+    <button class="btn-next hidden" id="btnNext">Дальше</button>
+  </div>
+</div>
