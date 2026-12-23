@@ -18,7 +18,7 @@ window.initScreen2 = function() {
       selectedElement = el;
 
       reactionLine1.textContent = window.TEXTS.elementReactions[el];
-      reactionLine2.textContent = window.TEXTS.elementSecondLine;
+      reactionLine2.textContent = window.TEXTS.elementSecondLines[el];
 
       btnNext.classList.remove('hidden');
       btnNext.textContent = window.TEXTS.screen2.nextButton;
