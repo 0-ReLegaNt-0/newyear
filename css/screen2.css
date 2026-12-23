@@ -25,7 +25,8 @@
   width: 340px;
   height: 340px;
   margin: 0 auto;
-  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity 0.2s ease;
 }
 
 /* Кнопка элемента */
