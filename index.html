@@ -10,6 +10,18 @@
   <!-- Экран 1: Загрузка -->
   <div id="screen-loading" class="screen active">
     <div class="loading-container">
+
+      <!-- Лог -->
+      <div class="loading-log" id="loadingLog">
+        <p class="log-line" id="logLine">Проверяем примогемы…</p>
+      </div>
+
+      <!-- Прогресс -->
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <!-- Элементы (под линией загрузки) -->
       <div class="elements-row" id="elementsRow">
         <div class="element-icon" data-element="pyro">
           <img src="assets/elements/pyro.png" alt="Пиро" onerror="this.style.display='none'; this.parentElement.classList.add('fallback-pyro');">
@@ -32,16 +44,6 @@
         <div class="element-icon" data-element="geo">
           <img src="assets/elements/geo.png" alt="Гео" onerror="this.style.display='none'; this.parentElement.classList.add('fallback-geo');">
         </div>
-      </div>
-
-      <div class="spinner" id="spinner"></div>
-
-      <div class="loading-log" id="loadingLog">
-        <p class="log-line" id="logLine">Проверяем примогемы…</p>
-      </div>
-
-      <div class="progress-bar">
-        <div class="progress-fill" id="progressFill"></div>
       </div>
 
       <div class="loading-hint" id="loadingHint">Нажми, чтобы ускорить</div>
