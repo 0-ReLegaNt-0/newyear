@@ -49,6 +49,7 @@ function showLine(index) {
     loadingHint.style.display = 'none';
   }
 
+  // На строке 7 — замираем (transition off), чтобы «не грузилось»
   if (index === 7) {
     logLine.classList.add('glitch');
     progressFill.style.transition = 'none';
@@ -65,9 +66,16 @@ function showLine(index) {
 
   lineTimer = setTimeout(() => {
     if (index === 7) {
+      // Отключаем шейдеры → резкий добег до 100
       logLine.textContent = 'Шейдеры отключены. Загрузка завершена.';
       logLine.classList.remove('glitch');
-      updateProgress(100);
+
+      // Возвращаем transition и быстро добегаем
+      progressFill.style.transition = 'width 0.5s ease';
+      requestAnimationFrame(() => {
+        updateProgress(100);
+      });
+
       setTimeout(finishLoading, 1500);
     } else {
       showLine(index + 1);
@@ -91,9 +99,11 @@ document.addEventListener('click', () => {
 startElementsAnimation();
 showLine(0);
 
+// Прогресс «ползёт» медленно до 90% (имитация загрузки шейдеров)
 progressInterval = setInterval(() => {
-  if (progress < 90 && !lineLocked) {
-    progress += 1;
+  if (progress < 90) {
+    const step = progress < 50 ? 1 : 0.5;
+    progress += step;
     updateProgress(progress);
   }
-}, 500);
+}, 400);
