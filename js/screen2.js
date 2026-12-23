@@ -9,16 +9,23 @@ window.initScreen2 = function() {
   document.getElementById('screen2Subtitle').textContent = window.TEXTS.screen2.subtitle;
 
   const total = choiceButtons.length;
-  const radius = 120; // радиус круга
+  const radius = 120;
 
-  // Расставляем по кругу
+  // Скрываем до расстановки, чтобы не видеть столбик
+  grid.style.opacity = '0';
+
   choiceButtons.forEach((btn, i) => {
-    const angle = (i / total) * Math.PI * 2 - Math.PI / 2; // старт сверху
+    const angle = (i / total) * Math.PI * 2 - Math.PI / 2;
     const x = Math.cos(angle) * radius;
     const y = Math.sin(angle) * radius;
     btn.dataset.x = x;
     btn.dataset.y = y;
     btn.style.transform = `translate(${x}px, ${y}px)`;
+  });
+
+  // Показываем после расстановки
+  requestAnimationFrame(() => {
+    grid.style.opacity = '1';
   });
 
   let selectedBtn = null;
@@ -28,13 +35,11 @@ window.initScreen2 = function() {
     btn.addEventListener('click', () => {
       if (selectedBtn === btn) return;
 
-      // Вернуть старый на место
       if (selectedBtn) {
         selectedBtn.classList.remove('selected');
         selectedBtn.style.transform = `translate(${selectedBtn.dataset.x}px, ${selectedBtn.dataset.y}px)`;
       }
 
-      // Новый в центр
       btn.classList.add('selected');
       btn.style.transform = `translate(0px, 0px) scale(1.4)`;
 
