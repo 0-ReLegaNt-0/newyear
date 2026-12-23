@@ -54,8 +54,10 @@
 .stats-nav {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   width: 100%;
+  position: relative;
+  z-index: 5;
 }
 
 .btn-nav {
