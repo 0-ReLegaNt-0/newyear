@@ -1,0 +1,99 @@
+.screen-7 {
+  background-color: #ffe8d6;
+  background-image: url('../assets/backgrounds/screen7.jpg'), linear-gradient(160deg, #ffd9e6 0%, #ffe8d6 45%, #fff5e6 100%);
+  background-size: cover, cover;
+  background-position: center, center;
+  background-repeat: no-repeat, no-repeat;
+  padding: 16px;
+}
+
+.predictions-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 560px;
+}
+
+.predictions-title {
+  font-size: 22px;
+  color: #4a2a2a;
+  text-align: center;
+}
+
+.predictions-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  width: 100%;
+  justify-items: center;
+}
+
+.prediction-card {
+  width: 100%;
+  max-width: 240px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 16px;
+  padding: 14px 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.2s ease;
+  animation: cardPop 0.5s ease backwards;
+}
+
+.prediction-card:hover {
+  transform: translateY(-3px);
+}
+
+.top-card {
+  grid-column: 1 / -1;
+  max-width: 280px;
+  animation-delay: 0.1s;
+}
+
+.bottom-left {
+  animation-delay: 0.3s;
+}
+
+.bottom-right {
+  animation-delay: 0.5s;
+}
+
+@keyframes cardPop {
+  from { opacity: 0; transform: translateY(14px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.prediction-icon {
+  font-size: 30px;
+  line-height: 1;
+}
+
+.prediction-name {
+  font-size: 15px;
+  color: #5a3a3a;
+  font-weight: 700;
+}
+
+.prediction-text {
+  font-size: 13px;
+  color: #4a2a2a;
+  line-height: 1.4;
+}
+
+.btn-next {
+  margin-top: 6px;
+}
+
+@media (max-width: 520px) {
+  .predictions-title { font-size: 19px; }
+  .prediction-card { padding: 10px 8px; }
+  .prediction-text { font-size: 12px; }
+  .prediction-icon { font-size: 24px; }
+}
