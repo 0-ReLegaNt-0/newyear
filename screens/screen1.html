@@ -1,1 +1,20 @@
-
+<div class="screen" id="screen-loading">
+  <div class="loading-container">
+    <div class="loading-log" id="loadingLog">
+      <p class="log-line" id="logLine">Проверяем примогемы…</p>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="elements-row" id="elementsRow">
+      <div class="element-icon" data-element="pyro"><img src="assets/elements/pyro.png" onerror="this.style.display='none'; this.parentElement.classList.add('fallback-pyro');"></div>
+      <div class="element-icon" data-element="hydro"><img src="assets/elements/hydro.png" onerror="this.style.display='none'; this.parentElement.classList.add('fallback-hydro');"></div>
+      <div class="element-icon" data-element="anemo"><img src="assets/elements/anemo.png" onerror="this.style.display='none'; this.parentElement.classList.add('fallback-anemo');"></div>
+      <div class="element-icon" data-element="electro"><img src="assets/elements/electro.png" onerror="this.style.display='none'; this.parentElement.classList.add('fallback-electro');"></div>
+      <div class="element-icon" data-element="dendro"><img src="assets/elements/dendro.png" onerror="this.style.display='none'; this.parentElement.classList.add('fallback-dendro');"></div>
+      <div class="element-icon" data-element="cryo"><img src="assets/elements/cryo.png" onerror="this.style.display='none'; this.parentElement.classList.add('fallback-cryo');"></div>
+      <div class="element-icon" data-element="geo"><img src="assets/elements/geo.png" onerror="this.style.display='none'; this.parentElement.classList.add('fallback-geo');"></div>
+    </div>
+    <div class="loading-hint" id="loadingHint">Нажми, чтобы ускорить</div>
+  </div>
+</div>
