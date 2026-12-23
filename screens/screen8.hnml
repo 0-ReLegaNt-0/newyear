@@ -1,0 +1,21 @@
+<div class="screen screen-8" id="screen-alt">
+  <div class="alt-container" id="altContainer">
+    
+    <!-- Глитч-этап -->
+    <div class="alt-step glitch-step active" id="glitchStep">
+      <div class="alt-signal">СИГНАЛ ПОТЕРЯН</div>
+      <p class="alt-detect">Обнаружена вторая личность. Показать?</p>
+      <button class="btn-alt-show" id="btnShowAlt">Показать</button>
+    </div>
+
+    <!-- Этап с текстом -->
+    <div class="alt-step text-step" id="textStep">
+      <div class="alt-card">
+        <h2 class="alt-title">Вторая личность</h2>
+        <p class="alt-text" id="altText"></p>
+      </div>
+      <button class="btn-next" id="btnToScreen9">Дальше →</button>
+    </div>
+
+  </div>
+</div>
