@@ -1,0 +1,70 @@
+.screen-5 {
+  background-color: #ffe8d6;
+  background-image: url('../assets/backgrounds/screen5.jpg'), linear-gradient(160deg, #ffd9e6 0%, #ffe8d6 45%, #fff5e6 100%);
+  background-size: cover, cover;
+  background-position: center, center;
+  background-repeat: no-repeat, no-repeat;
+  padding: 16px;
+}
+
+.letter-sheet {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  max-height: 88vh;
+  aspect-ratio: 9 / 16;
+  background-image: url('../assets/backgrounds/letter-bg.png');
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 48px 40px 60px;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.letter-content {
+  font-size: 15px;
+  line-height: 1.55;
+  color: #4a2a2a;
+  text-align: left;
+  white-space: pre-line; /* чтобы сохранялись переносы строк из texts.js */
+  width: 100%;
+  opacity: 0;
+  animation: fadeIn 0.8s ease forwards;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+.letter-sheet .btn-next {
+  margin-top: 16px;
+  align-self: center;
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.letter-sheet .btn-next.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.letter-sheet .btn-next.hidden {
+  display: inline-block; /* перебиваем .hidden, чтобы работала opacity-анимация */
+}
+
+/* На мобилке текст чуть меньше */
+@media (max-width: 700px) {
+  .letter-content {
+    font-size: 13px;
+  }
+  .letter-sheet {
+    padding: 36px 28px 48px;
+  }
+}
