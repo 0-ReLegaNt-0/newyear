@@ -6,8 +6,8 @@
 
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background: #0a0a1a;
-  color: #fff;
+  background: #fff5e6;
+  color: #3a2a2a;
   overflow: hidden;
   height: 100vh;
   display: flex;
@@ -23,7 +23,16 @@ body {
   align-items: center;
   flex-direction: column;
   padding: 20px;
-  background: radial-gradient(circle at center, #1a1a3a 0%, #0a0a1a 100%);
+}
+
+#screen-loading {
+  background-color: #ffe8d6;
+  background-image: 
+    url('assets/backgrounds/loading-bg.jpg'),
+    linear-gradient(160deg, #ffd9e6 0%, #ffe8d6 45%, #fff5e6 100%);
+  background-size: cover, cover;
+  background-position: center, center;
+  background-repeat: no-repeat, no-repeat;
 }
 
 .screen.active {
@@ -50,13 +59,13 @@ body {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  opacity: 0.2;
+  opacity: 0.25;
   transition: opacity 0.5s ease, transform 0.5s ease, box-shadow 0.5s ease;
   position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(0, 0, 0, 0.05);
 }
 
 .element-icon img {
@@ -84,8 +93,8 @@ body {
   width: 72px;
   height: 72px;
   border-radius: 50%;
-  border: 4px solid rgba(255, 255, 255, 0.1);
-  border-top-color: #ffc94c;
+  border: 4px solid rgba(0, 0, 0, 0.08);
+  border-top-color: #ff8a5c;
   animation: spin 1s linear infinite;
 }
 
@@ -103,7 +112,7 @@ body {
 
 .log-line {
   font-size: 18px;
-  color: #d0d0ff;
+  color: #6a4a4a;
   transition: opacity 0.3s ease;
 }
 
@@ -124,7 +133,7 @@ body {
 .progress-bar {
   width: 100%;
   height: 6px;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.1);
   border-radius: 3px;
   overflow: hidden;
 }
@@ -132,13 +141,13 @@ body {
 .progress-fill {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, #ffc94c, #ff4c4c);
+  background: linear-gradient(90deg, #ff8a5c, #ff5c8a);
   transition: width 0.3s ease;
 }
 
 .loading-hint {
   font-size: 14px;
-  color: #8888aa;
+  color: #9a7a7a;
   animation: pulse 1.5s ease-in-out infinite;
   cursor: pointer;
 }
