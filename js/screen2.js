@@ -57,9 +57,7 @@ window.initScreen2 = function() {
   });
 
   btnNext.addEventListener('click', () => {
-    window.selectedElement = selectedElement;
-    console.log('Выбран элемент:', selectedElement);
-    // window.showScreen(3);
-    window.showScreen(3);
-  });
+  window.selectedElement = selectedElement;
+  window.showScreen(3);
+});
 };
