@@ -86,18 +86,18 @@
   flex: 1;
   min-height: 0;
   overflow: hidden;
+  padding: 0 16px;
 }
 
 .final-character-img {
-  max-height: 100%;
-  max-width: 100%;
+  max-height: 55vh;      /* было 100%, стало компактнее */
+  max-width: 75%;        /* чтобы не расползался по ширине */
   width: auto;
   height: auto;
   object-fit: contain;
   filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.15));
   animation: breathe 3s ease-in-out infinite;
 }
-
 @keyframes breathe {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-4px); }
