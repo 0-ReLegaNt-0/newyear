@@ -37,9 +37,14 @@ window.initScreen1 = function() {
       loadingHint.style.display = 'none';
     }
 
+    // --- ЗАМОРОЗКА НА 3-Й СТРОКЕ ---
+    if (index === 3) {
+      progressFill.style.transition = 'none';
+    }
+
+    // --- ГЛИТЧ НА 7-Й СТРОКЕ ---
     if (index === 7) {
       logLine.classList.add('glitch');
-      progressFill.style.transition = 'none';
     }
 
     let delay = 2000;
@@ -56,12 +61,8 @@ window.initScreen1 = function() {
         logLine.textContent = window.TEXTS.shadersOff;
         logLine.classList.remove('glitch');
 
-        // Принудительно фиксируем текущую ширину
-        progressFill.style.transition = 'none';
-        progressFill.style.width = `${progress}%`;
+        // Резкий добег до 100
         void progressFill.offsetWidth;
-
-        // Быстрый добег до 100
         progressFill.style.transition = 'width 0.6s ease';
         progressFill.style.width = '100%';
 
