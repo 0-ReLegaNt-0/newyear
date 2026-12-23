@@ -66,18 +66,20 @@ function showLine(index) {
 
   lineTimer = setTimeout(() => {
     if (index === 7) {
-      // Отключаем шейдеры → резкий добег до 100
-      logLine.textContent = 'Шейдеры отключены. Загрузка завершена.';
-      logLine.classList.remove('glitch');
+  logLine.textContent = 'Шейдеры отключены. Загрузка завершена.';
+  logLine.classList.remove('glitch');
 
-      // Возвращаем transition и быстро добегаем
-      progressFill.style.transition = 'width 0.5s ease';
-      requestAnimationFrame(() => {
-        updateProgress(100);
-      });
+  // Принудительно применяем текущую ширину, чтобы transition сработал
+  progressFill.style.transition = 'none';
+  progressFill.style.width = `${progress}%`;
+  void progressFill.offsetWidth; // форсируем reflow
 
-      setTimeout(finishLoading, 1500);
-    } else {
+  // Теперь включаем transition и добегаем до 100
+  progressFill.style.transition = 'width 0.6s ease';
+  progressFill.style.width = '100%';
+
+  setTimeout(finishLoading, 1500);
+} else {
       showLine(index + 1);
     }
   }, delay);
