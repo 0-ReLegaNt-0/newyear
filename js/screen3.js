@@ -17,14 +17,12 @@ window.initScreen3 = function() {
       statLine.classList.add('show');
       statsProgress.textContent = `${statIndex + 1} / ${stats.length}`;
 
-      // Кнопка Назад появляется со 2-го итога
       if (statIndex > 0) {
         btnPrev.classList.remove('hidden');
       } else {
         btnPrev.classList.add('hidden');
       }
 
-      // На последнем итоге меняем текст кнопки
       if (statIndex === stats.length - 1) {
         btnNext.textContent = 'Дальше →';
         btnNext.classList.add('finish');
@@ -37,7 +35,6 @@ window.initScreen3 = function() {
     }, 250);
   }
 
-  // Первая строка
   statLine.textContent = stats[0];
   statLine.classList.add('show');
   statsProgress.textContent = `1 / ${stats.length}`;
@@ -46,10 +43,9 @@ window.initScreen3 = function() {
     if (statBusy) return;
     statBusy = true;
 
-    // Если дошли до конца — переключаем экран
     if (statIndex >= stats.length - 1) {
-      // window.showScreen(4);
-      alert('Переход на экран 4 (заглушка)');
+      window.showScreen(4); // если 4-й ещё нет — поставь заглушку ниже
+      // alert('Экран 4 (заглушка)');
       statBusy = false;
       return;
     }
@@ -67,7 +63,6 @@ window.initScreen3 = function() {
     updateStatUI();
   });
 
-  // --- Реплики персонажа (только по клику) ---
   const lines = window.TEXTS.characterLines;
   let lineIndex = 0;
 
