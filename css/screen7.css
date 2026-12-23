@@ -12,9 +12,9 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 16px;
+  gap: 14px;
   width: 100%;
-  max-width: 560px;
+  max-width: 620px;
 }
 
 .predictions-title {
@@ -25,24 +25,25 @@
 
 .predictions-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
   width: 100%;
   justify-items: center;
 }
 
 .prediction-card {
+  grid-column: span 3;
   width: 100%;
   max-width: 240px;
-  background: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.82);
   border-radius: 16px;
-  padding: 14px 12px;
+  padding: 12px 10px;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   transition: transform 0.2s ease;
   animation: cardPop 0.5s ease backwards;
 }
@@ -51,19 +52,20 @@
   transform: translateY(-3px);
 }
 
-.top-card {
-  grid-column: 1 / -1;
-  max-width: 280px;
-  animation-delay: 0.1s;
+/* 2 сверху */
+.card-health { animation-delay: 0.1s; }
+.card-luck { animation-delay: 0.25s; }
+
+/* 1 по центру */
+.card-study {
+  grid-column: 2 / span 4;
+  max-width: 260px;
+  animation-delay: 0.4s;
 }
 
-.bottom-left {
-  animation-delay: 0.3s;
-}
-
-.bottom-right {
-  animation-delay: 0.5s;
-}
+/* 2 снизу */
+.card-money { animation-delay: 0.55s; }
+.card-love { animation-delay: 0.7s; }
 
 @keyframes cardPop {
   from { opacity: 0; transform: translateY(14px) scale(0.96); }
@@ -71,29 +73,27 @@
 }
 
 .prediction-icon {
-  font-size: 30px;
+  font-size: 26px;
   line-height: 1;
 }
 
 .prediction-name {
-  font-size: 15px;
+  font-size: 14px;
   color: #5a3a3a;
   font-weight: 700;
 }
 
 .prediction-text {
-  font-size: 13px;
+  font-size: 12.5px;
   color: #4a2a2a;
   line-height: 1.4;
 }
 
-.btn-next {
-  margin-top: 6px;
-}
-
 @media (max-width: 520px) {
   .predictions-title { font-size: 19px; }
-  .prediction-card { padding: 10px 8px; }
-  .prediction-text { font-size: 12px; }
-  .prediction-icon { font-size: 24px; }
+  .predictions-grid { gap: 8px; }
+  .prediction-card { padding: 8px 6px; }
+  .prediction-text { font-size: 11.5px; }
+  .prediction-icon { font-size: 22px; }
+  .card-study { grid-column: 1 / -1; }
 }
