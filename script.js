@@ -45,6 +45,9 @@ async function showScreen(num) {
 
 window.showScreen = showScreen;
 
+if (typeof window.preloadImages === 'function') {
+  window.preloadImages();
+}
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', () => showScreen(1));
 } else {
