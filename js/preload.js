@@ -7,9 +7,9 @@ window.PRELOAD_ASSETS = [
   'assets/elements/cryo.png',
   'assets/elements/geo.png',
   'assets/characters/main.png',
-  'assets/characters/main_letter.png'
-  'assets/backgrounds/letter-bg.png',
-  // сюда добавляй новые арты по мере появления
+  'assets/characters/main_letter.png',
+  'assets/characters/banner.png',
+  'assets/backgrounds/letter-bg.png'
 ];
 
 window.preloadImages = function() {
