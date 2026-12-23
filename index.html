@@ -11,14 +11,27 @@
   <div id="screen-loading" class="screen active">
     <div class="loading-container">
       <div class="elements-row" id="elementsRow">
-        <!-- 7 элементов, зажигаются по одному -->
-        <div class="element-icon pyro" data-element="pyro"></div>
-        <div class="element-icon hydro" data-element="hydro"></div>
-        <div class="element-icon anemo" data-element="anemo"></div>
-        <div class="element-icon electro" data-element="electro"></div>
-        <div class="element-icon dendro" data-element="dendro"></div>
-        <div class="element-icon cryo" data-element="cryo"></div>
-        <div class="element-icon geo" data-element="geo"></div>
+        <div class="element-icon" data-element="pyro">
+          <img src="assets/elements/pyro.png" alt="Пиро" onerror="this.style.display='none'; this.parentElement.classList.add('fallback-pyro');">
+        </div>
+        <div class="element-icon" data-element="hydro">
+          <img src="assets/elements/hydro.png" alt="Гидро" onerror="this.style.display='none'; this.parentElement.classList.add('fallback-hydro');">
+        </div>
+        <div class="element-icon" data-element="anemo">
+          <img src="assets/elements/anemo.png" alt="Анемо" onerror="this.style.display='none'; this.parentElement.classList.add('fallback-anemo');">
+        </div>
+        <div class="element-icon" data-element="electro">
+          <img src="assets/elements/electro.png" alt="Электро" onerror="this.style.display='none'; this.parentElement.classList.add('fallback-electro');">
+        </div>
+        <div class="element-icon" data-element="dendro">
+          <img src="assets/elements/dendro.png" alt="Дендро" onerror="this.style.display='none'; this.parentElement.classList.add('fallback-dendro');">
+        </div>
+        <div class="element-icon" data-element="cryo">
+          <img src="assets/elements/cryo.png" alt="Крио" onerror="this.style.display='none'; this.parentElement.classList.add('fallback-cryo');">
+        </div>
+        <div class="element-icon" data-element="geo">
+          <img src="assets/elements/geo.png" alt="Гео" onerror="this.style.display='none'; this.parentElement.classList.add('fallback-geo');">
+        </div>
       </div>
 
       <div class="spinner" id="spinner"></div>
@@ -35,7 +48,6 @@
     </div>
   </div>
 
-  <!-- Остальные экраны добавим позже -->
   <script src="script.js"></script>
 </body>
 </html>
