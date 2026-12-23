@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>С Новым годом!</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Экран 1: Загрузка -->
+  <div id="screen-loading" class="screen active">
+    <div class="loading-container">
+      <div class="elements-row" id="elementsRow">
+        <!-- 7 элементов, зажигаются по одному -->
+        <div class="element-icon pyro" data-element="pyro"></div>
+        <div class="element-icon hydro" data-element="hydro"></div>
+        <div class="element-icon anemo" data-element="anemo"></div>
+        <div class="element-icon electro" data-element="electro"></div>
+        <div class="element-icon dendro" data-element="dendro"></div>
+        <div class="element-icon cryo" data-element="cryo"></div>
+        <div class="element-icon geo" data-element="geo"></div>
+      </div>
+
+      <div class="spinner" id="spinner"></div>
+
+      <div class="loading-log" id="loadingLog">
+        <p class="log-line" id="logLine">Проверяем примогемы…</p>
+      </div>
+
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="loading-hint" id="loadingHint">Нажми, чтобы ускорить</div>
+    </div>
+  </div>
+
+  <!-- Остальные экраны добавим позже -->
+  <script src="script.js"></script>
+</body>
+</html>
