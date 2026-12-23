@@ -9,6 +9,7 @@ window.initScreen1 = function() {
   let lineTimer = null;
   let progressInterval = null;
   let lineLocked = false;
+  let finished = false; // защита от повторного запуска
 
   const lines = window.TEXTS.loadingLines;
 
@@ -24,6 +25,7 @@ window.initScreen1 = function() {
   }
 
   function showLine(index) {
+    if (finished) return;
     if (index >= lines.length) {
       finishLoading();
       return;
@@ -37,13 +39,14 @@ window.initScreen1 = function() {
       loadingHint.style.display = 'none';
     }
 
-    // --- ЗАМОРОЗКА НА 3-Й СТРОКЕ ---
-   if (index === 3) {
-  progressFill.style.transition = 'none';
-  clearInterval(progressInterval);
-}
+    // Заморозка на 3-й строке
+    if (index === 3) {
+      clearInterval(progressInterval);
+      progressInterval = null;
+      progressFill.style.transition = 'none';
+    }
 
-    // --- ГЛИТЧ НА 7-Й СТРОКЕ ---
+    // Глитч на 7-й
     if (index === 7) {
       logLine.classList.add('glitch');
     }
@@ -63,10 +66,13 @@ window.initScreen1 = function() {
         logLine.classList.remove('glitch');
 
         // Резкий добег до 100
+        progressFill.style.transition = 'none';
+        progressFill.style.width = `${progress}%`;
         void progressFill.offsetWidth;
         progressFill.style.transition = 'width 0.6s ease';
         progressFill.style.width = '100%';
 
+        finished = true;
         setTimeout(finishLoading, 1500);
       } else {
         showLine(index + 1);
@@ -75,13 +81,13 @@ window.initScreen1 = function() {
   }
 
   function finishLoading() {
-    clearInterval(progressInterval);
+    if (progressInterval) clearInterval(progressInterval);
     clearTimeout(lineTimer);
     window.showScreen(2);
   }
 
   function onClick() {
-    if (lineLocked) return;
+    if (lineLocked || finished) return;
     clearTimeout(lineTimer);
     showLine(currentLineIndex + 1);
   }
