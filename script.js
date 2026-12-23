@@ -1,35 +1,29 @@
-// Роутер: загружает HTML экрана и вызывает его init-функцию
 const app = document.getElementById('app');
 
 const screens = {
   1: { html: 'screens/screen1.html', init: () => window.initScreen1 && window.initScreen1() },
   2: { html: 'screens/screen2.html', init: () => window.initScreen2 && window.initScreen2() },
-  // 3: { html: 'screens/screen3.html', init: () => window.initScreen3 && window.initScreen3() },
 };
 
-let currentScreen = null;
-
 async function showScreen(num) {
-  if (currentScreen === num) return;
   const cfg = screens[num];
   if (!cfg) return;
 
-  const res = await fetch(cfg.html);
-  const html = await res.text();
-  app.innerHTML = html;
+  try {
+    const res = await fetch(cfg.html + '?v=' + Date.now()); // сброс кэша
+    if (!res.ok) throw new Error('Не загрузился ' + cfg.html);
+    const html = await res.text();
 
-  // Добавляем класс active
-  const screenEl = app.querySelector('.screen');
-  if (screenEl) screenEl.classList.add('active');
+    app.innerHTML = html;
 
-  // Показываем индикатор прогресса
-  const indicator = document.getElementById('progressIndicator');
-  if (indicator) indicator.textContent = `${num}/8`;
+    const screenEl = app.querySelector('.screen');
+    if (screenEl) screenEl.classList.add('active');
 
-  currentScreen = num;
-
-  // Вызываем init экрана (логика)
-  cfg.init();
+    if (cfg.init) cfg.init();
+  } catch (err) {
+    console.error(err);
+    app.innerHTML = '<p style="padding:20px;color:#a00;">Ошибка загрузки: ' + err.message + '</p>';
+  }
 }
 
 window.showScreen = showScreen;
