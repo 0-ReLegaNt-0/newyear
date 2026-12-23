@@ -20,11 +20,10 @@
 }
 
 .elements-grid {
-  display: flex;
-  gap: 12px;
-  justify-content: center;
-  flex-wrap: wrap;
-  margin: 10px 0;
+  position: relative;
+  width: 340px;
+  height: 340px;
+  margin: 10px auto;
 }
 
 .element-choice {
