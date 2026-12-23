@@ -1,8 +1,8 @@
 const app = document.getElementById('app');
 
 const screens = {
-  1: { html: 'screens/screen1.html', init: () => window.initScreen1 && window.initScreen1() },
-  2: { html: 'screens/screen2.html', init: () => window.initScreen2 && window.initScreen2() },
+  1: { html: 'screens/screen1.html', init: 'initScreen1' },
+  2: { html: 'screens/screen2.html', init: 'initScreen2' },
 };
 
 async function showScreen(num) {
@@ -10,7 +10,7 @@ async function showScreen(num) {
   if (!cfg) return;
 
   try {
-    const res = await fetch(cfg.html + '?v=' + Date.now()); // сброс кэша
+    const res = await fetch(cfg.html + '?v=' + Date.now());
     if (!res.ok) throw new Error('Не загрузился ' + cfg.html);
     const html = await res.text();
 
@@ -19,7 +19,18 @@ async function showScreen(num) {
     const screenEl = app.querySelector('.screen');
     if (screenEl) screenEl.classList.add('active');
 
-    if (cfg.init) cfg.init();
+    // ждём, пока функция появится в window (на случай порядка загрузки)
+    let tries = 0;
+    const waitInit = setInterval(() => {
+      if (typeof window[cfg.init] === 'function') {
+        clearInterval(waitInit);
+        window[cfg.init]();
+      } else if (++tries > 50) {
+        clearInterval(waitInit);
+        console.error('Не дождались функции ' + cfg.init);
+      }
+    }, 50);
+
   } catch (err) {
     console.error(err);
     app.innerHTML = '<p style="padding:20px;color:#a00;">Ошибка загрузки: ' + err.message + '</p>';
@@ -28,5 +39,9 @@ async function showScreen(num) {
 
 window.showScreen = showScreen;
 
-// Старт
-showScreen(1);
+// Старт, когда DOM готов
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => showScreen(1));
+} else {
+  showScreen(1);
+}
