@@ -1,5 +1,6 @@
 window.initScreen6 = function() {
   const starAnim = document.getElementById('starAnim');
+  const bannerArt = document.getElementById('bannerArt');
   const gachaNumber = document.getElementById('gachaNumber');
   const gachaMessage = document.getElementById('gachaMessage');
   const btnRoll = document.getElementById('btnRoll');
@@ -21,11 +22,13 @@ window.initScreen6 = function() {
     gachaNumber.classList.remove('show');
     gachaMessage.classList.remove('show');
 
+    // Скрываем арт баннера на время анимации
+    if (bannerArt) bannerArt.classList.add('hidden-art');
+
     // Определяем результат
     let result;
     if (rollCount === 2) {
-      // Третья крутка — гарант 90
-      result = 90;
+      result = 90; // третья — гарант
     } else if (rollCount === 0) {
       result = randInt(8, 30); // плохое
     } else {
@@ -49,6 +52,9 @@ window.initScreen6 = function() {
         gachaMessage.textContent = TEXTS.average;
       }
       gachaMessage.classList.add('show');
+
+      // Возвращаем арт баннера
+      if (bannerArt) bannerArt.classList.remove('hidden-art');
 
       rollCount++;
 
