@@ -6,7 +6,8 @@
 
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background: #fff5e6;
+  /* Розово-персиковый градиент на весь экран */
+  background: linear-gradient(160deg, #ffd9e6 0%, #ffe8d6 45%, #fff5e6 100%);
   color: #3a2a2a;
   overflow: hidden;
   height: 100vh;
@@ -23,16 +24,8 @@ body {
   align-items: center;
   flex-direction: column;
   padding: 20px;
-}
-
-#screen-loading {
-  background-color: #ffe8d6;
-  background-image: 
-    url('assets/backgrounds/loading-bg.jpg'),
-    linear-gradient(160deg, #ffd9e6 0%, #ffe8d6 45%, #fff5e6 100%);
-  background-size: cover, cover;
-  background-position: center, center;
-  background-repeat: no-repeat, no-repeat;
+  /* прозрачно, чтобы был виден фон body */
+  background: transparent;
 }
 
 .screen.active {
@@ -43,16 +36,18 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 24px;
+  gap: 20px;
   max-width: 500px;
   width: 100%;
 }
 
+/* Элементы теперь идут после прогресса */
 .elements-row {
   display: flex;
   gap: 12px;
   justify-content: center;
   flex-wrap: wrap;
+  margin-top: 10px;
 }
 
 .element-icon {
@@ -65,7 +60,8 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  background: rgba(0, 0, 0, 0.05);
+  background: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
 .element-icon img {
@@ -88,19 +84,6 @@ body {
 .fallback-dendro { background: #a6e34c !important; box-shadow: 0 0 16px #a6e34c; }
 .fallback-cryo { background: #9cd9ff !important; box-shadow: 0 0 16px #9cd9ff; }
 .fallback-geo { background: #ffc94c !important; box-shadow: 0 0 16px #ffc94c; }
-
-.spinner {
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  border: 4px solid rgba(0, 0, 0, 0.08);
-  border-top-color: #ff8a5c;
-  animation: spin 1s linear infinite;
-}
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
 
 .loading-log {
   text-align: center;
