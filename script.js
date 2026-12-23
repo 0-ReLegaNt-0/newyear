@@ -5,7 +5,10 @@ const screens = {
   2: { html: 'screens/screen2.html', init: 'initScreen2' },
 };
 
+let currentScreen = null;
+
 async function showScreen(num) {
+  if (currentScreen === num) return;
   const cfg = screens[num];
   if (!cfg) return;
 
@@ -19,7 +22,8 @@ async function showScreen(num) {
     const screenEl = app.querySelector('.screen');
     if (screenEl) screenEl.classList.add('active');
 
-    // ждём, пока функция появится в window (на случай порядка загрузки)
+    currentScreen = num;
+
     let tries = 0;
     const waitInit = setInterval(() => {
       if (typeof window[cfg.init] === 'function') {
@@ -39,7 +43,6 @@ async function showScreen(num) {
 
 window.showScreen = showScreen;
 
-// Старт, когда DOM готов
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', () => showScreen(1));
 } else {
