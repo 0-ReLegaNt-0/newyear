@@ -9,24 +9,30 @@
 }
 
 .btn-close-mini {
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  padding: 6px 12px;
+  position: static; /* убираем абсолютное позиционирование */
+  margin-top: 6px;
+  padding: 6px 14px;
   font-size: 12px;
   border-radius: 12px;
-  border: 1px solid rgba(0, 0, 0, 0.12);
-  background: rgba(255, 255, 255, 0.45);
-  color: rgba(74, 42, 42, 0.65);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.4);
+  color: rgba(74, 42, 42, 0.55);
   cursor: pointer;
   font-family: inherit;
   transition: all 0.2s ease;
-  z-index: 5;
+  flex-shrink: 0;
+  align-self: center;
 }
 
 .btn-close-mini:hover {
-  background: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.7);
   color: #4a2a2a;
+}
+
+/* Безопасные отступы под шапку Telegram на мобилке */
+.screen-10 {
+  padding-top: calc(16px + env(safe-area-inset-top, 0px));
+  padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
 }
 
 .final-container {
