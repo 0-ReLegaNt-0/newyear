@@ -59,36 +59,40 @@
 }
 
 .btn-nav {
-  padding: 8px 16px;
-  border-radius: 20px;
+  padding: 10px 20px;
+  border-radius: 24px;
   border: none;
-  background: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.75);
   color: #5a3a3a;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
   font-family: inherit;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  pointer-events: auto;
+  z-index: 5;
+  position: relative;
 }
 
 .btn-nav:hover {
-  background: rgba(255, 255, 255, 0.9);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 1);
+  transform: scale(1.04);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
 }
 
-.btn-nav:disabled {
-  opacity: 0.4;
-  cursor: default;
+.btn-nav:active {
+  transform: scale(0.98);
 }
 
 .btn-nav.hidden {
-  display: none;
+  display: none !important;
 }
 
-/* Кнопка "Далее" в конце списка — более заметная */
 #btnStatNext.finish {
   background: linear-gradient(90deg, #ff8a5c, #ff5c8a);
   color: #fff;
+  box-shadow: 0 4px 14px rgba(255, 92, 138, 0.4);
 }
 
 .stats-progress {
