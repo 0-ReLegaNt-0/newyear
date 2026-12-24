@@ -50,7 +50,9 @@ async function showScreen(num) {
 }
 
 window.showScreen = showScreen;
-
+if (window.playMusicForScreen) {
+  window.playMusicForScreen(num);
+}
 if (typeof window.preloadImages === 'function') {
   window.preloadImages();
 }
