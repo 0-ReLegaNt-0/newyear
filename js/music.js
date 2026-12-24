@@ -1,11 +1,14 @@
 window.MUSIC_TRACKS = {
-  2: 'assets/music/track1.mp3', // i dont know erika
-  3: 'assets/music/track2.mp3', // Kawaikute Gomen
-  4: 'assets/music/track3.mp3', // я живу - шоколадный торт
-  5: 'assets/music/track4.mp3', // Sonne Rammstein
-  6: 'assets/music/track5.mp3', // Zoloto - Не произошло
-  7: 'assets/music/track6.mp3', // так мило - докури
-  8: 'assets/music/track7.mp3'  // ангелочек
+  1: 'assets/music/track1.mp3',
+  2: 'assets/music/track1.mp3',
+  3: 'assets/music/track2.mp3',
+  4: 'assets/music/track2.mp3',
+  5: 'assets/music/track3.mp3',
+  6: 'assets/music/track4.mp3',
+  7: 'assets/music/track5.mp3',
+  8: 'assets/music/track6.mp3',
+  9: 'assets/music/track7.mp3',
+  10: 'assets/music/track7.mp3'
 };
 
 let musicAudio = null;
