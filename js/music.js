@@ -8,16 +8,15 @@ window.MUSIC_TRACKS = {
   8: 'assets/music/track7.mp3'  // ангелочек
 };
 
-let currentAudio = null;
-let currentScreen = null;
+let musicAudio = null;
+let musicScreen = null;
 let musicUnlocked = false;
 
-// Разблокировка звука по первому клику
 function unlockMusic() {
   if (musicUnlocked) return;
   musicUnlocked = true;
-  if (currentScreen && window.MUSIC_TRACKS[currentScreen]) {
-    playTrackForScreen(currentScreen);
+  if (musicScreen && window.MUSIC_TRACKS[musicScreen]) {
+    playTrackForScreen(musicScreen);
   }
 }
 
@@ -25,7 +24,7 @@ document.addEventListener('click', unlockMusic, { once: true });
 document.addEventListener('touchstart', unlockMusic, { once: true });
 
 function playTrackForScreen(screenNum) {
-  currentScreen = screenNum;
+  musicScreen = screenNum;
   if (!musicUnlocked) return;
 
   const src = window.MUSIC_TRACKS[screenNum];
@@ -35,20 +34,20 @@ function playTrackForScreen(screenNum) {
     return;
   }
 
-  if (currentAudio && currentAudio.src.endsWith(src)) return; // уже играет
+  if (musicAudio && musicAudio.src.endsWith(src)) return;
 
   stopMusic();
-  currentAudio = new Audio(src);
-  currentAudio.loop = true;
-  currentAudio.volume = 0.5;
-  currentAudio.play().catch(err => console.warn('Music play blocked:', err));
+  musicAudio = new Audio(src);
+  musicAudio.loop = true;
+  musicAudio.volume = 0.5;
+  musicAudio.play().catch(err => console.warn('Music play blocked:', err));
 }
 
 function stopMusic() {
-  if (currentAudio) {
-    currentAudio.pause();
-    currentAudio.currentTime = 0;
-    currentAudio = null;
+  if (musicAudio) {
+    musicAudio.pause();
+    musicAudio.currentTime = 0;
+    musicAudio = null;
   }
 }
 
