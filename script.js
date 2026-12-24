@@ -15,6 +15,11 @@ const screens = {
 
 let currentScreen = null;
 
+// Предзагрузка ассетов (картинки, видео, музыка)
+if (window.preloadImages) {
+  window.preloadImages();
+}
+
 async function showScreen(num) {
   if (currentScreen === num) return;
 
