@@ -10,6 +10,8 @@ window.PRELOAD_ASSETS = [
   'assets/characters/main_letter.png',
   'assets/characters/banner.png',
   'assets/backgrounds/letter-bg.png'
+  'assets/videos/star4.mp4',
+'assets/videos/star5.mp4'
 ];
 
 window.preloadImages = function() {
