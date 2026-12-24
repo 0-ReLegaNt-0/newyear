@@ -10,13 +10,14 @@ const screens = {
   7: { html: 'screens/screen7.html', init: 'initScreen7' },
   8: { html: 'screens/screen8.html', init: 'initScreen8' },
   9: { html: 'screens/screen9.html', init: 'initScreen9' },
-  10: { html: 'screens/screen10.html', init: 'initScreen10' },
+  10: { html: 'screens/screen10.html', init: 'initScreen10' }
 };
 
 let currentScreen = null;
 
 async function showScreen(num) {
   if (currentScreen === num) return;
+
   const cfg = screens[num];
   if (!cfg) return;
 
@@ -30,8 +31,14 @@ async function showScreen(num) {
     const screenEl = app.querySelector('.screen');
     if (screenEl) screenEl.classList.add('active');
 
+    // Музыка для сцены
+    if (window.playMusicForScreen) {
+      window.playMusicForScreen(num);
+    }
+
     currentScreen = num;
 
+    // Ждём, пока функция init появится в window
     let tries = 0;
     const waitInit = setInterval(() => {
       if (typeof window[cfg.init] === 'function') {
@@ -50,12 +57,8 @@ async function showScreen(num) {
 }
 
 window.showScreen = showScreen;
-if (window.playMusicForScreen) {
-  window.playMusicForScreen(num);
-}
-if (typeof window.preloadImages === 'function') {
-  window.preloadImages();
-}
+
+// Старт
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', () => showScreen(1));
 } else {
