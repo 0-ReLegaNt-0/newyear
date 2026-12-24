@@ -12,6 +12,13 @@ window.PRELOAD_ASSETS = [
   'assets/backgrounds/letter-bg.png',
   'assets/videos/star4.mp4',
   'assets/videos/star5.mp4'
+  'assets/music/track1.mp3',
+'assets/music/track2.mp3',
+'assets/music/track3.mp3',
+'assets/music/track4.mp3',
+'assets/music/track5.mp3',
+'assets/music/track6.mp3',
+'assets/music/track7.mp3'
 ];
 
 window.preloadImages = function() {
