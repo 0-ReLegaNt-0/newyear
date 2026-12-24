@@ -45,7 +45,6 @@
   justify-content: center;
 }
 
-/* Арт баннера */
 .gacha-banner-art {
   position: absolute;
   inset: 0;
@@ -68,7 +67,22 @@
   border-radius: 16px;
 }
 
-/* Звезда-заглушка (потом заменим на видео) */
+.gacha-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.gacha-video.playing {
+  opacity: 1;
+}
+
 .star-anim {
   position: relative;
   z-index: 2;
