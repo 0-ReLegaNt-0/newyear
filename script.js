@@ -31,14 +31,12 @@ async function showScreen(num) {
     const screenEl = app.querySelector('.screen');
     if (screenEl) screenEl.classList.add('active');
 
-    // Музыка для сцены
     if (window.playMusicForScreen) {
       window.playMusicForScreen(num);
     }
 
     currentScreen = num;
 
-    // Ждём, пока функция init появится в window
     let tries = 0;
     const waitInit = setInterval(() => {
       if (typeof window[cfg.init] === 'function') {
@@ -58,7 +56,6 @@ async function showScreen(num) {
 
 window.showScreen = showScreen;
 
-// Старт
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', () => showScreen(1));
 } else {
